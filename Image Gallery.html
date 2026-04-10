@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Gallery</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            text-align: center;
+        }
+
+        h1 {
+            background: black;
+            color: white;
+            padding: 10px;
+        }
+
+        /* Gallery Grid */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .gallery img {
+            width: 200px;
+            margin: 10px;
+            border-radius: 10px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        /* Hover Effect */
+        .gallery img:hover {
+            transform: scale(1.1);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+        }
+
+        .lightbox img {
+            width: 60%;
+            margin-top: 5%;
+        }
+
+        .btn {
+            position: absolute;
+            top: 50%;
+            font-size: 30px;
+            color: white;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .prev { left: 10px; }
+        .next { right: 10px; }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .gallery img {
+                width: 100px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>My Image Gallery</h1>
+
+<div class="gallery">
+    <img src="https://picsum.photos/300?1" onclick="openLightbox(0)">
+    <img src="https://picsum.photos/300?2" onclick="openLightbox(1)">
+    <img src="https://picsum.photos/300?3" onclick="openLightbox(2)">
+    <img src="https://picsum.photos/300?4" onclick="openLightbox(3)">
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+    <span class="btn prev" onclick="changeImage(-1)">❮</span>
+    <img id="lightbox-img">
+    <span class="btn next" onclick="changeImage(1)">❯</span>
+</div>
+
+<script>
+    let images = [
+        "https://picsum.photos/600?1",
+        "https://picsum.photos/600?2",
+        "https://picsum.photos/600?3",
+        "https://picsum.photos/600?4"
+    ];
+
+    let index = 0;
+
+    function openLightbox(i) {
+        index = i;
+        document.getElementById("lightbox").style.display = "block";
+        document.getElementById("lightbox-img").src = images[index];
+    }
+
+    function changeImage(step) {
+        index += step;
+
+        if (index < 0) index = images.length - 1;
+        if (index >= images.length) index = 0;
+
+        document.getElementById("lightbox-img").src = images[index];
+    }
+
+    // Close when clicking outside
+    document.getElementById("lightbox").onclick = function(e) {
+        if (e.target.id === "lightbox") {
+            this.style.display = "none";
+        }
+    }
+</script>
+
+</body>
+</html>
